@@ -5,7 +5,7 @@
 
 use jiff::civil::Weekday;
 use jiff::tz::TimeZone;
-use jiff::{Timestamp, Zoned};
+use jiff::{Timestamp, ZonedDateTime};
 
 use crate::costs::TaskSpent;
 
@@ -189,11 +189,11 @@ fn weekday(day: Weekday) -> &'static str {
     }
 }
 
-fn month(zoned: &Zoned) -> &'static str {
+fn month(zoned: &ZonedDateTime) -> &'static str {
     MONTHS[(zoned.month() - 1) as usize]
 }
 
-fn seconds(zoned: &Zoned) -> u64 {
+fn seconds(zoned: &ZonedDateTime) -> u64 {
     u64::try_from(zoned.timestamp().as_second()).unwrap_or(0)
 }
 
@@ -298,7 +298,7 @@ fn period(
 ) -> Option<(u64, u64, String, Vec<(u64, u64, String)>)> {
     let here = Timestamp::from_second(i64::try_from(now).ok()?)
         .ok()?
-        .to_zoned(zone.clone());
+        .to_zoned_datetime(zone.clone());
     let back = i64::from(back);
     let today = here.start_of_day().ok()?;
     let (start, end, title) = match span {
@@ -347,7 +347,7 @@ fn period(
             let first = tasks.iter().map(|t| t.at).min().unwrap_or(now);
             let first = Timestamp::from_second(i64::try_from(first).ok()?)
                 .ok()?
-                .to_zoned(zone.clone())
+                .to_zoned_datetime(zone.clone())
                 .first_of_month()
                 .ok()?
                 .start_of_day()

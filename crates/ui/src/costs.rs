@@ -61,7 +61,7 @@ impl Period {
 /// The last midnight before `now`, in `zone`.
 fn midnight(now: u64, zone: &TimeZone) -> Option<u64> {
     let at = Timestamp::from_second(i64::try_from(now).ok()?).ok()?;
-    let start = at.to_zoned(zone.clone()).start_of_day().ok()?;
+    let start = at.to_zoned_datetime(zone.clone()).start_of_day().ok()?;
     u64::try_from(start.timestamp().as_second()).ok()
 }
 
