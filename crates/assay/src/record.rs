@@ -153,7 +153,7 @@ impl Record {
     #[must_use]
     pub fn share(&self) -> Option<f32> {
         let (passed, total) = self.checked.as_ref()?.tally?;
-        (total > 0).then(|| passed as f32 / total as f32)
+        (total > 0).then_some(passed as f32 / total as f32)
     }
 
     /// The mean of its grades: of one grader's, once the others are left
