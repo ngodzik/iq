@@ -126,7 +126,7 @@ pub fn rows_by(records: &[&Record], providers: bool) -> Vec<Row> {
                 tests: mean(&shares),
                 score: mean(&scores),
                 billed: Usd(billed / n as f64),
-                per_success: (passed > 0).then(|| Usd(billed / passed as f64)),
+                per_success: (passed > 0).then_some(Usd(billed / passed as f64)),
                 seconds: runs.iter().map(|r| r.seconds).sum::<u64>() / n as u64,
             }
         })
